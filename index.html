@@ -1,1 +1,99 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5f4a"><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADSElEQVR4nO3c4W3TYBSG0RSxB8wDQ8BoLME+jMKPShWCoEQ80O8NOmeBulePb+y09tO7Tx8u8KfenD4AHpuASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRvD19ADd8+/L19CGc9/7zx9OH8FtPm6/51c1VgyXNBSSdm6Yy2roGUs89pqa0soGmhvIoFlbRxAZSz59ZmNv5gBam8LiOT+9wQMd////A2Rme30A8tJMX0XeeOqcuFX89vCNHMj6lYxvonrm8//xx4UbjrDuHcOqDbPcjTDo/mp3GmYBuni6z8zro5kyOLKHFDaSe3xmczFxAgzOasjafAwH57uffef3Zbm2gtdNr09SUtgLi4QiIREAkAiIREImASAREIiASAZEIiGTr0ebxP5ONH94RNhCJgEgERCIgEgGRbN2FTf2r1MhzYVft3A/aQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgkq3HenaeVrlq/PCOsIFIBEQiIBIBkQiIZOsubOftBRcvV7iPDUQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCItl6rGfnaZWrxg/vCBuIREAkAiIREImASLbuwnbeXnDxcoX72EAkAiIREImASAREIiASAZEIiERAJFsB7XzBumxqSgcC2vmDwP/n9We7tYEuY6fXoLX5zAV02ZvRjsHJnAno5qYdnNRxN2dy5NpgcQM909CPZqdxLKB7TpdvX77ODu7V3DmEU7cmT+8+fTjyg5/p4684eGO7+xHGQzgckO+EurMzPL+BNFQcn975gC4DU3hQC3M7fBH9E9fUd1pI59nEBnqxM5dlU1Pa2kAvrKKrptJ5NhrQCyVdJrt5sR4Q47augXg4AiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEi+A9wfnZP74g3RAAAAAElFTkSuQmCC"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>برنامج الورشة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f4f1ea;color:#222;padding-bottom:70px}
+header{background:#1f5f4a;color:#fff;padding:14px 16px;font-size:20px;font-weight:700}
+main{padding:12px;max-width:640px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ccc}
+nav button{flex:1;padding:12px 2px;border:0;background:none;font-size:14px;color:#555}
+nav button.on{color:#1f5f4a;font-weight:700;border-top:3px solid #1f5f4a}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+label{display:block;font-size:14px;margin:8px 0 3px;color:#444}
+input,select{width:100%;padding:11px;font-size:17px;border:1px solid #bbb;border-radius:8px;background:#fff;font-family:inherit}
+.btn{width:100%;padding:13px;margin-top:12px;background:#1f5f4a;color:#fff;border:0;border-radius:10px;font-size:17px;font-family:inherit}
+.btn.g{background:#fff;color:#1f5f4a;border:1px solid #1f5f4a}
+.tot{font-size:18px;font-weight:700;color:#1f5f4a;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 4px;border-bottom:1px solid #eee;text-align:right}
+th{background:#eef3f0}.del{color:#b00;border:0;background:none;font-size:18px}
+.row2{display:flex;gap:8px}.row2>div{flex:1}h3{margin:4px 0 8px}.muted{color:#777;font-size:13px}
+</style></head><body>
+<header>برنامج الورشة</header><main id="m"></main>
+<nav id="nav"></nav>
+<script>
+const K='workshop-data-v1';
+let D=JSON.parse(localStorage.getItem(K)||'null')||{prod:[],dens:[],add:[]};
+const save=()=>localStorage.setItem(K,JSON.stringify(D));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tabs=[['prod','الإنتاج'],['sum','ملخص يومي'],['dens','الكثافات'],['add','الإضافات'],['data','نسخ']];
+let tab='prod';
+function nav(){$('#nav').innerHTML=tabs.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
+function go(t){tab=t;nav();render()}
+function sorted(a){return a.map((x,i)=>({...x,i})).sort((p,q)=>q.date.localeCompare(p.date)||q.i-p.i)}
+function delBtn(l,i){return `<button class="del" onclick="del('${l}',${i})">✕</button>`}
+function del(l,i){if(confirm('حذف السطر؟')){D[l].splice(i,1);save();render()}}
+function prodView(){
+ return `<div class="card"><h3>تسجيل إنتاج</h3>
+ <label>التاريخ</label><input type="date" id="pd" value="${today()}">
+ <label>الصنف</label><select id="pt"><option>قلوب</option><option>زور</option></select>
+ <div class="row2"><div><label>عدد الأدوار</label><input type="number" inputmode="numeric" id="pr" oninput="pc()"></div>
+ <div><label>القطع في الدور</label><input type="number" inputmode="numeric" id="pp" oninput="pc()"></div></div>
+ <div class="tot" id="ptot">الإجمالي: 0</div>
+ <button class="btn" onclick="addProd()">حفظ</button></div>
+ <div class="card"><h3>آخر التسجيلات</h3><table><tr><th>التاريخ</th><th>الصنف</th><th>أدوار</th><th>قطع/دور</th><th>إجمالي</th><th></th></tr>
+ ${sorted(D.prod).slice(0,40).map(x=>`<tr><td>${x.date}</td><td>${esc(x.type)}</td><td>${x.racks}</td><td>${x.per}</td><td><b>${x.racks*x.per}</b></td><td>${delBtn('prod',x.i)}</td></tr>`).join('')||'<tr><td colspan=6 class=muted>لا يوجد تسجيلات</td></tr>'}</table></div>`}
+function pc(){$('#ptot').textContent='الإجمالي: '+((+$('#pr').value||0)*(+$('#pp').value||0))}
+function addProd(){const r=+$('#pr').value,p=+$('#pp').value;if(!(r>0&&p>0))return alert('اكتب عدد الأدوار والقطع في الدور');
+ D.prod.push({date:$('#pd').value,type:$('#pt').value,racks:r,per:p});save();render()}
+function sumView(){
+ const m={};D.prod.forEach(x=>{const o=m[x.date]||(m[x.date]={'قلوب':0,'زور':0});o[x.type]+=x.racks*x.per});
+ const days=Object.keys(m).sort().reverse();let g=0,a=0,b=0;
+ const rows=days.map(d=>{const t=m[d]['قلوب']+m[d]['زور'];g+=t;a+=m[d]['قلوب'];b+=m[d]['زور'];return `<tr><td>${d}</td><td>${m[d]['قلوب']}</td><td>${m[d]['زور']}</td><td><b>${t}</b></td></tr>`}).join('');
+ return `<div class="card"><h3>ملخص يومي</h3><table><tr><th>التاريخ</th><th>قلوب</th><th>زور</th><th>الإجمالي</th></tr>${rows||'<tr><td colspan=4 class=muted>لا يوجد بيانات</td></tr>'}
+ ${days.length?`<tr><th>الكل</th><th>${a}</th><th>${b}</th><th>${g}</th></tr>`:''}</table></div>`}
+function tanks(){return [...new Set(D.dens.map(x=>x.tank).concat(D.add.map(x=>x.tank)).filter(Boolean))]}
+const dl=()=>`<datalist id="tk">${tanks().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`;
+function densView(){return `<div class="card"><h3>كثافة حوض</h3>${dl()}
+ <label>التاريخ</label><input type="date" id="dd" value="${today()}">
+ <label>الحوض (اكتب الاسم أو الرقم)</label><input id="dt" list="tk">
+ <label>الكثافة</label><input type="number" step="any" inputmode="decimal" id="dv">
+ <label>ملاحظات</label><input id="dn"><button class="btn" onclick="addDens()">حفظ</button></div>
+ <div class="card"><table><tr><th>التاريخ</th><th>الحوض</th><th>الكثافة</th><th>ملاحظات</th><th></th></tr>
+ ${sorted(D.dens).slice(0,60).map(x=>`<tr><td>${x.date}</td><td>${esc(x.tank)}</td><td><b>${x.val}</b></td><td>${esc(x.note||'')}</td><td>${delBtn('dens',x.i)}</td></tr>`).join('')||'<tr><td colspan=5 class=muted>لا يوجد</td></tr>'}</table></div>`}
+function addDens(){const v=$('#dv').value;if(!$('#dt').value||v==='')return alert('اكتب الحوض والكثافة');
+ D.dens.push({date:$('#dd').value,tank:$('#dt').value.trim(),val:+v,note:$('#dn').value});save();render()}
+function addView(){return `<div class="card"><h3>إضافة / خامة</h3>${dl()}
+ <label>التاريخ</label><input type="date" id="ad" value="${today()}">
+ <label>الحوض</label><input id="at" list="tk">
+ <label>الخامة</label><input id="am">
+ <div class="row2"><div><label>الكمية</label><input type="number" step="any" inputmode="decimal" id="aq"></div>
+ <div><label>الوحدة</label><select id="au"><option>كجم</option><option>جرام</option><option>لتر</option><option>جركن</option></select></div></div>
+ <label>ملاحظات</label><input id="an"><button class="btn" onclick="addAdd()">حفظ</button></div>
+ <div class="card"><table><tr><th>التاريخ</th><th>الحوض</th><th>الخامة</th><th>الكمية</th><th></th></tr>
+ ${sorted(D.add).slice(0,60).map(x=>`<tr><td>${x.date}</td><td>${esc(x.tank)}</td><td>${esc(x.mat)}${x.note?`<div class=muted>${esc(x.note)}</div>`:''}</td><td>${x.qty} ${esc(x.unit)}</td><td>${delBtn('add',x.i)}</td></tr>`).join('')||'<tr><td colspan=5 class=muted>لا يوجد</td></tr>'}</table></div>`}
+function addAdd(){if(!$('#am').value||$('#aq').value==='')return alert('اكتب الخامة والكمية');
+ D.add.push({date:$('#ad').value,tank:$('#at').value.trim(),mat:$('#am').value.trim(),qty:+$('#aq').value,unit:$('#au').value,note:$('#an').value});save();render()}
+function dataView(){return `<div class="card"><h3>تصدير إلى إكسل</h3><p class="muted">ملفات CSV تفتح في إكسل وجوجل شيتس.</p>
+ <button class="btn" onclick="csv('prod')">تصدير الإنتاج</button><button class="btn" onclick="csv('dens')">تصدير الكثافات</button><button class="btn" onclick="csv('add')">تصدير الإضافات والخامات</button></div>
+ <div class="card"><h3>نسخة احتياطية</h3><p class="muted">بياناتك محفوظة على هذا الموبايل فقط. خد نسخة احتياطية بشكل دوري.</p>
+ <button class="btn" onclick="backup()">حفظ نسخة احتياطية</button>
+ <label>استرجاع من نسخة</label><input type="file" accept=".json,application/json" onchange="restore(this)"></div>
+ <div class="card muted">${D.prod.length} تسجيل إنتاج، ${D.dens.length} كثافة، ${D.add.length} إضافة</div>`}
+function dlf(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function csv(l){const H={prod:[['date','التاريخ'],['type','الصنف'],['racks','عدد الأدوار'],['per','القطع في الدور'],['tot','الإجمالي']],
+ dens:[['date','التاريخ'],['tank','الحوض'],['val','الكثافة'],['note','ملاحظات']],add:[['date','التاريخ'],['tank','الحوض'],['mat','الخامة'],['qty','الكمية'],['unit','الوحدة'],['note','ملاحظات']]}[l];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[...D[l]].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>H.map(h=>q(h[0]=='tot'?x.racks*x.per:x[h[0]])).join(','));
+ dlf('workshop-'+l+'.csv','\ufeff'+[H.map(h=>q(h[1])).join(','),...rows].join('\r\n'),'text/csv;charset=utf-8')}
+function backup(){dlf('workshop-backup-'+today()+'.json',JSON.stringify(D),'application/json')}
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);
+ if(!x.prod||!x.dens||!x.add)throw 0;if(confirm('هيتم استبدال البيانات الحالية بالنسخة دي. متأكد؟')){D=x;save();render()}}catch(e){alert('الملف مش نسخة صحيحة')}};r.readAsText(f)}
+function render(){$('#m').innerHTML={prod:prodView,sum:sumView,dens:densView,add:addView,data:dataView}[tab]()}
+nav();render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+</script></body></html>
